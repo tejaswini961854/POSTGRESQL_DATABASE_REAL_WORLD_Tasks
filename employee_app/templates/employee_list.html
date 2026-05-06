@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Directory</title>
+</head>
+<body>
+    <h1>Cloud Database Employee Directory</h1>
+    <p>Status: Connected to AWS PostgreSQL </p>
+    
+    <a href="{% url 'add_employee' %}">+ Add New Employee</a>
+    <hr>
+    
+    <ul>
+        {% for employee in employees %}
+            <li style="margin-bottom: 10px;">
+                <strong>{{ employee.name }}</strong> - {{ employee.role }}
+                <br>
+                <small>
+                    Department: {{ employee.department }} | Email: {{ employee.email }}
+                </small>
+            </li>
+        {% empty %}
+            <li>No employees found in the database.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
